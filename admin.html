@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="admin-kicker">Wedding Invitation</p>
+        <h1>Admin Panel</h1>
+      </div>
+      <a class="primary-btn" href="/">View Site</a>
+    </header>
+
+    <section class="admin-card">
+      <label>
+        Admin Token
+        <input id="adminToken" type="password" value="wedding-admin" autocomplete="current-password">
+      </label>
+      <p class="hint">Default token is <strong>wedding-admin</strong>. Set <code>ADMIN_TOKEN</code> when running the server to change it.</p>
+    </section>
+
+    <form id="configForm" class="admin-card admin-form">
+      <h2>Wedding Details</h2>
+      <label>Bride Name <input name="brideName" required></label>
+      <label>Groom Name <input name="groomName" required></label>
+      <label>Wedding Date ISO <input name="weddingDate" required></label>
+      <label>Display Date <input name="displayDate" required></label>
+      <label>Display Time <input name="displayTime" required></label>
+      <label>Venue <input name="venue" required></label>
+      <label>Map Query <input name="mapQuery" required></label>
+      <label>UPI ID <input name="upiId" required></label>
+      <label>Live URL <input name="liveUrl" required></label>
+      <label class="wide">Story <textarea name="story" rows="4" required></textarea></label>
+      <button class="primary-btn" type="submit">Save Details</button>
+      <p id="configStatus" class="status" role="status"></p>
+    </form>
+
+    <section class="admin-card">
+      <div class="section-heading">
+        <h2>Blessings</h2>
+        <button class="small-btn compact" id="refreshBlessings" type="button">Refresh</button>
+      </div>
+      <div id="adminBlessings" class="admin-blessings"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

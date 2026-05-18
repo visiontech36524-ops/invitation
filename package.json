@@ -1,0 +1,14 @@
+{
+  "name": "wedding-invitation-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack wedding invitation website with local JSON persistence.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "start:python": "py app.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,132 @@
+body {
+  background:
+    radial-gradient(circle at top left, rgba(248, 213, 135, .28), transparent 22rem),
+    linear-gradient(135deg, #fffaf0, #f5e1c1);
+}
+
+.admin-shell {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.admin-header,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-header {
+  margin-bottom: 1.25rem;
+}
+
+.admin-kicker {
+  margin: 0;
+  color: #a44f2e;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: .25rem 0 0;
+  color: #74141c;
+  font-family: "Cinzel", serif;
+}
+
+.admin-card {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(185, 126, 53, .38);
+  border-radius: 8px;
+  background: rgba(255, 249, 238, .95);
+  box-shadow: 0 13px 28px rgba(98, 47, 17, .09);
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-form h2,
+.admin-form .wide,
+.admin-form button,
+.admin-form .status {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: grid;
+  gap: .45rem;
+  color: #74141c;
+  font-weight: 700;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid rgba(165, 105, 44, .35);
+  border-radius: 6px;
+  padding: .65rem .75rem;
+  color: var(--ink);
+  background: #fff9ee;
+  font: inherit;
+}
+
+.hint,
+.status {
+  margin: .75rem 0 0;
+}
+
+.compact {
+  width: auto;
+  margin: 0;
+}
+
+.admin-blessings {
+  display: grid;
+  gap: .75rem;
+}
+
+.admin-blessing {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .8rem;
+  align-items: center;
+  padding: .8rem;
+  border-radius: 6px;
+  background: #fff4dc;
+}
+
+.admin-blessing strong {
+  color: #74141c;
+}
+
+.admin-blessing p {
+  margin: .25rem 0 0;
+  text-align: left;
+}
+
+.danger {
+  min-height: 2.25rem;
+  border: 0;
+  border-radius: 6px;
+  padding: .45rem .8rem;
+  color: #fff;
+  background: #8e1824;
+}
+
+@media (max-width: 760px) {
+  .admin-header,
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+}
