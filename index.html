@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ananya & Rahul Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="topbar" aria-label="Wedding sections">
+      <a href="#home">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#events">Event Details</a>
+      <span class="om"><img src="assets/om-badge.png" alt="Om"></span>
+      <a href="#live">Live Event</a>
+      <a href="#blessings">Blessings</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+
+    <header id="home" class="hero">
+      <div class="corner-decor corner-decor-left" aria-hidden="true">
+        <img class="decor-flowers" src="assets/corner-flowers.png" alt="">
+        <img class="decor-bells" src="assets/corner-bells.png" alt="">
+      </div>
+      <div class="corner-decor corner-decor-right" aria-hidden="true">
+        <img class="decor-flowers" src="assets/corner-flowers.png" alt="">
+        <img class="decor-bells" src="assets/corner-bells.png" alt="">
+      </div>
+      <img class="flowers flowers-left" src="assets/flowers.png" alt="">
+      <img class="flowers flowers-right" src="assets/flowers.png" alt="">
+      <img class="mandala" src="assets/mandala.png" alt="">
+
+      <section class="portrait portrait-left" aria-label="Bride portrait">
+        <img src="assets/bride-photo.png" alt="Bride Ananya">
+      </section>
+
+      <section class="invite-copy">
+        <p class="script">You are invited to</p>
+        <p class="kicker">the wedding celebration of</p>
+        <div class="names">
+          <span>Ananya</span>
+          <b>&amp;</b>
+          <span>Rahul</span>
+        </div>
+        <div class="roles">
+          <span>Bride</span>
+          <span>Groom</span>
+        </div>
+        <p class="date">24 <span>|</span> November <span>|</span> 2026</p>
+        <p class="time">Monday, 11:30 AM Onwards</p>
+        <p class="venue">The Grand Palace, Jaipur, Rajasthan</p>
+        <button class="primary-btn" id="calendarBtn">Add to Calendar</button>
+      </section>
+
+      <section class="portrait portrait-right" aria-label="Groom portrait">
+        <img src="assets/groom-photo.png" alt="Groom Rahul">
+      </section>
+    </header>
+
+    <section class="countdown-strip" aria-label="Countdown to wedding day">
+      <img src="assets/elephant.png" alt="" class="elephant left">
+      <div>
+        <p>Countdown to our big day</p>
+        <div class="countdown" id="countdown">
+          <span><b>00</b>Days</span>
+          <span><b>00</b>Hours</span>
+          <span><b>00</b>Minutes</span>
+          <span><b>00</b>Seconds</span>
+        </div>
+      </div>
+      <img src="assets/elephant.png" alt="" class="elephant right">
+    </section>
+
+    <main>
+      <section class="quick-grid">
+        <article id="live" class="panel live-card">
+          <h2>Watch Wedding Live</h2>
+          <div class="video-preview">
+            <img src="assets/mandap-crop.png" alt="Wedding mandap livestream preview">
+            <button id="liveBtn" aria-label="Play live wedding video"><img src="assets/video-icon.png" alt=""></button>
+          </div>
+          <p>Join online and be part of our special moments.</p>
+          <a class="small-btn" href="https://www.youtube.com/" target="_blank" rel="noreferrer">Watch Live</a>
+        </article>
+
+        <article id="blessings" class="panel blessing-card">
+          <h2>Send Blessings</h2>
+          <div id="blessingList" class="blessing-list"></div>
+          <form id="blessingForm">
+            <input id="blessingInput" type="text" maxlength="120" placeholder="Write your blessing..." aria-label="Blessing message">
+            <button type="submit" aria-label="Send blessing">&#10148;</button>
+          </form>
+        </article>
+
+        <article class="panel gift-card">
+          <h2>Send Gifts</h2>
+          <div class="qr">&#2358;&#2369;&#2349;<br>&#2354;&#2366;&#2349;</div>
+          <p>UPI ID: <strong id="upiId">ananyarahul@upi</strong></p>
+          <button class="small-btn" id="copyBtn">Copy UPI ID</button>
+        </article>
+
+        <article id="gallery" class="panel gallery-card">
+          <h2>Photo Gallery</h2>
+          <div class="gallery-grid">
+            <button><img src="assets/bride-photo.png" alt="Bride portrait"></button>
+            <button><img src="assets/groom-photo.png" alt="Groom portrait"></button>
+            <button><img src="assets/kalash.png" alt="Wedding kalash"></button>
+            <button><img src="assets/flowers.png" alt="Wedding flowers"></button>
+          </div>
+          <button class="small-btn" id="galleryBtn">View All Photos</button>
+        </article>
+      </section>
+
+      <section id="story" class="story-events">
+        <img class="leaf leaf-left" src="assets/banana-leaf.png" alt="">
+        <article class="story-copy">
+          <h2>Our Love Story</h2>
+          <p>Two hearts, two lives, one journey. From the moment we met, we knew our destiny was written together.</p>
+          <button class="primary-btn" id="storyBtn">Read Our Story</button>
+        </article>
+
+        <figure class="couple-frame">
+          <img class="frame-flower" src="assets/flowers.png" alt="">
+          <img src="assets/couple-crop.png" alt="Ananya and Rahul together">
+        </figure>
+
+        <article id="events" class="event-details">
+          <h2>Event Details</h2>
+          <dl>
+            <div><dt>Date</dt><dd>24th November 2026</dd></div>
+            <div><dt>Time</dt><dd>11:30 AM Onwards</dd></div>
+            <div><dt>Venue</dt><dd>The Grand Palace, Jaipur</dd></div>
+          </dl>
+          <a class="primary-btn" href="https://maps.google.com/?q=The+Grand+Palace+Jaipur" target="_blank" rel="noreferrer">View Map</a>
+        </article>
+        <img class="leaf leaf-right" src="assets/banana-leaf.png" alt="">
+      </section>
+
+      <section class="share-band">
+        <div>
+          <h2>Share the love!</h2>
+          <p>Invite your family and friends</p>
+        </div>
+        <button class="share-btn" id="shareBtn">Share Invitation</button>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Ananya & Rahul Wedding.</span>
+      <span>Made with love for a lifetime of memories.</span>
+    </footer>
+  </div>
+
+  <dialog id="modal">
+    <button class="close" id="closeModal" aria-label="Close">&times;</button>
+    <div id="modalContent"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
