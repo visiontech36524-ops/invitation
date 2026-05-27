@@ -1,0 +1,34 @@
+{
+  "config": {
+    "brideName": "Ananya",
+    "groomName": "Rahul",
+    "weddingDate": "2026-11-24T11:30:00+05:30",
+    "displayDate": "24 | November | 2026",
+    "displayTime": "Monday, 11:30 AM Onwards",
+    "venue": "The Grand Palace, Jaipur, Rajasthan",
+    "mapQuery": "The Grand Palace Jaipur",
+    "upiId": "ananyarahul@upi",
+    "liveUrl": "https://www.youtube.com/",
+    "story": "What began as a quiet conversation became a promise for a lifetime. With family, blessings, laughter, and faith, Ananya and Rahul begin their new chapter together."
+  },
+  "blessings": [
+    {
+      "id": "seed-1",
+      "name": "Riya Sharma",
+      "message": "Wishing you both a lifetime of happiness!",
+      "createdAt": "2026-05-18T00:00:00.000Z"
+    },
+    {
+      "id": "seed-2",
+      "name": "Arjun Mehta",
+      "message": "Congratulations! May your love grow stronger every day.",
+      "createdAt": "2026-05-18T00:05:00.000Z"
+    },
+    {
+      "id": "seed-3",
+      "name": "Priya & Family",
+      "message": "Best wishes for your new journey together!",
+      "createdAt": "2026-05-18T00:10:00.000Z"
+    }
+  ]
+}
