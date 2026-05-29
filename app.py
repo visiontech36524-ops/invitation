@@ -9,8 +9,8 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / "data" / "db.json"
-HOST = "127.0.0.1"
-PORT = int(os.environ.get("PORT", "4174"))
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", "8080"))
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "wedding-admin")
 
 
