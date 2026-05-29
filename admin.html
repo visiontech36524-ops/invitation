@@ -12,6 +12,8 @@
 </head>
 <body>
   <main class="admin-shell">
+
+    <!-- ── Header ── -->
     <header class="admin-header">
       <div>
         <p class="admin-kicker">Wedding Invitation</p>
@@ -20,37 +22,221 @@
       <a class="primary-btn" href="/">View Site</a>
     </header>
 
-    <section class="admin-card">
+    <!-- ── Token ── -->
+    <section class="admin-card token-card">
       <label>
-        Admin Token
+        <span class="field-label">Admin Token</span>
         <input id="adminToken" type="password" value="wedding-admin" autocomplete="current-password">
       </label>
       <p class="hint">Default token is <strong>wedding-admin</strong>. Set <code>ADMIN_TOKEN</code> when running the server to change it.</p>
     </section>
 
-    <form id="configForm" class="admin-card admin-form">
-      <h2>Wedding Details</h2>
-      <label>Bride Name <input name="brideName" required></label>
-      <label>Groom Name <input name="groomName" required></label>
-      <label>Wedding Date ISO <input name="weddingDate" required></label>
-      <label>Display Date <input name="displayDate" required></label>
-      <label>Display Time <input name="displayTime" required></label>
-      <label>Venue <input name="venue" required></label>
-      <label>Map Query <input name="mapQuery" required></label>
-      <label>UPI ID <input name="upiId" required></label>
-      <label>Live URL <input name="liveUrl" required></label>
-      <label class="wide">Story <textarea name="story" rows="4" required></textarea></label>
-      <button class="primary-btn" type="submit">Save Details</button>
-      <p id="configStatus" class="status" role="status"></p>
-    </form>
+    <!-- ── Tabs ── -->
+    <div class="tabs-bar" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true"  data-tab="details">Details</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" data-tab="photos">Photos</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" data-tab="gallery">Gallery</button>
+      <button class="tab-btn"        role="tab" aria-selected="false" data-tab="blessings">Blessings</button>
+    </div>
 
-    <section class="admin-card">
+    <!-- ══════════════════════════════════════════
+         Tab: Details
+    ══════════════════════════════════════════ -->
+    <section class="tab-panel admin-card" id="tab-details">
+      <form id="configForm" class="admin-form">
+        <h2 class="form-section-title">Wedding Details</h2>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Bride Name</span>
+            <input name="brideName" placeholder="e.g. Ananya">
+          </label>
+          <label class="field">
+            <span class="field-label">Groom Name</span>
+            <input name="groomName" placeholder="e.g. Rahul">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Wedding Date <span class="field-hint">(ISO 8601)</span></span>
+            <input name="weddingDate" placeholder="2026-11-24T11:30:00+05:30">
+          </label>
+          <label class="field">
+            <span class="field-label">Display Date</span>
+            <input name="displayDate" placeholder="24 | November | 2026">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Display Time</span>
+            <input name="displayTime" placeholder="Monday, 11:30 AM Onwards">
+          </label>
+          <label class="field">
+            <span class="field-label">UPI ID</span>
+            <input name="upiId" placeholder="name@upi">
+          </label>
+        </div>
+
+        <label class="field field-full">
+          <span class="field-label">Venue</span>
+          <input name="venue" placeholder="The Grand Palace, Jaipur, Rajasthan">
+        </label>
+
+        <label class="field field-full">
+          <span class="field-label">Map Query <span class="field-hint">(used for Google Maps link)</span></span>
+          <input name="mapQuery" placeholder="The Grand Palace Jaipur">
+        </label>
+
+        <label class="field field-full">
+          <span class="field-label">Livestream URL</span>
+          <input name="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+        </label>
+
+        <label class="field field-full">
+          <span class="field-label">Story</span>
+          <textarea name="story" rows="4" placeholder="Write a short story about the couple…"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">Save Details</button>
+          <p id="configStatus" class="status" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         Tab: Photos
+    ══════════════════════════════════════════ -->
+    <section class="tab-panel admin-card hidden" id="tab-photos">
+      <h2 class="form-section-title">Portrait Photos</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:1.25rem;">Upload photos for the bride, groom, and the bottom decorative image. Accepted formats: JPG, PNG, WebP, GIF · Max 10 MB each.</p>
+
+      <div class="photo-grid">
+
+        <!-- Bride -->
+        <div class="photo-slot" id="slot-bride">
+          <p class="photo-slot-label">Bride Photo</p>
+          <div class="photo-preview-wrap">
+            <img class="photo-preview" id="preview-bride" src="" alt="Bride photo preview" hidden>
+            <div class="photo-placeholder" id="placeholder-bride">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>No photo</span>
+            </div>
+          </div>
+          <div class="photo-actions">
+            <label class="upload-btn" for="input-bride">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload
+            </label>
+            <input type="file" id="input-bride" accept="image/*" class="sr-only" data-slot="bride">
+            <button class="clear-btn" id="clear-bride" type="button" data-slot="bride" hidden>Remove</button>
+          </div>
+          <div class="upload-progress hidden" id="progress-bride">
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <span class="progress-label">Uploading…</span>
+          </div>
+          <p class="photo-status" id="status-bride" role="status"></p>
+        </div>
+
+        <!-- Groom -->
+        <div class="photo-slot" id="slot-groom">
+          <p class="photo-slot-label">Groom Photo</p>
+          <div class="photo-preview-wrap">
+            <img class="photo-preview" id="preview-groom" src="" alt="Groom photo preview" hidden>
+            <div class="photo-placeholder" id="placeholder-groom">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>No photo</span>
+            </div>
+          </div>
+          <div class="photo-actions">
+            <label class="upload-btn" for="input-groom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload
+            </label>
+            <input type="file" id="input-groom" accept="image/*" class="sr-only" data-slot="groom">
+            <button class="clear-btn" id="clear-groom" type="button" data-slot="groom" hidden>Remove</button>
+          </div>
+          <div class="upload-progress hidden" id="progress-groom">
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <span class="progress-label">Uploading…</span>
+          </div>
+          <p class="photo-status" id="status-groom" role="status"></p>
+        </div>
+
+        <!-- Bottom Image -->
+        <div class="photo-slot" id="slot-bottom">
+          <p class="photo-slot-label">Bottom / Couple Image</p>
+          <div class="photo-preview-wrap">
+            <img class="photo-preview" id="preview-bottom" src="" alt="Bottom image preview" hidden>
+            <div class="photo-placeholder" id="placeholder-bottom">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>No image</span>
+            </div>
+          </div>
+          <div class="photo-actions">
+            <label class="upload-btn" for="input-bottom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload
+            </label>
+            <input type="file" id="input-bottom" accept="image/*" class="sr-only" data-slot="bottom">
+            <button class="clear-btn" id="clear-bottom" type="button" data-slot="bottom" hidden>Remove</button>
+          </div>
+          <div class="upload-progress hidden" id="progress-bottom">
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <span class="progress-label">Uploading…</span>
+          </div>
+          <p class="photo-status" id="status-bottom" role="status"></p>
+        </div>
+
+      </div><!-- /photo-grid -->
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         Tab: Gallery
+    ══════════════════════════════════════════ -->
+    <section class="tab-panel admin-card hidden" id="tab-gallery">
       <div class="section-heading">
-        <h2>Blessings</h2>
+        <h2 class="form-section-title" style="margin-bottom:0">Gallery Images</h2>
+        <span class="gallery-count" id="galleryCount">0 images</span>
+      </div>
+      <p class="hint" style="margin-top:.5rem;margin-bottom:1.25rem;">Upload multiple images at once. Add captions, then click <strong>Save Gallery</strong>. Accepted formats: JPG, PNG, WebP, GIF · Max 10 MB each.</p>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="galleryDropZone" role="button" tabindex="0" aria-label="Drop images here or click to browse">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <p>Drag &amp; drop images here, or <span class="drop-link">browse files</span></p>
+        <p class="hint" style="margin:0">Multiple files supported</p>
+        <input type="file" id="galleryFileInput" accept="image/*" multiple class="sr-only">
+      </div>
+
+      <!-- Upload progress for gallery batch -->
+      <div class="gallery-upload-status hidden" id="galleryUploadStatus">
+        <div class="progress-bar"><div class="progress-fill" id="galleryProgressFill"></div></div>
+        <p class="progress-label" id="galleryProgressLabel">Uploading 0 / 0…</p>
+      </div>
+
+      <!-- Gallery grid -->
+      <div class="gallery-admin-grid" id="galleryAdminGrid"></div>
+
+      <div class="form-actions" id="galleryActions" style="display:none">
+        <button class="primary-btn" id="saveGalleryBtn" type="button">Save Gallery</button>
+        <p class="status" id="galleryStatus" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         Tab: Blessings
+    ══════════════════════════════════════════ -->
+    <section class="tab-panel admin-card hidden" id="tab-blessings">
+      <div class="section-heading">
+        <h2 class="form-section-title" style="margin-bottom:0">Blessings</h2>
         <button class="small-btn compact" id="refreshBlessings" type="button">Refresh</button>
       </div>
       <div id="adminBlessings" class="admin-blessings"></div>
     </section>
+
   </main>
 
   <script src="admin.js"></script>
